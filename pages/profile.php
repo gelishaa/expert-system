@@ -12,13 +12,11 @@ $message = '';
 $msg_class = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // ... (код обробки той самий, що і раніше) ...
     $full_name = trim($_POST['full_name']);
     $education = trim($_POST['education']);
     $experience = trim($_POST['experience']);
     $skills = trim($_POST['skills']);
 
-    // Робимо унікальні мітки для оновлення (додаємо u_ на початку)
     $sql = "INSERT INTO expert_profiles (user_id, full_name, education, experience, skills) 
             VALUES (:user_id, :full_name, :education, :experience, :skills)
             ON DUPLICATE KEY UPDATE 
@@ -29,7 +27,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     
     $stmt = $pdo->prepare($sql);
     
-    // Передаємо всі параметри: і для вставки, і для оновлення
     $stmt->execute([
         ':user_id' => $user_id, 
         ':full_name' => $full_name, 
@@ -60,36 +57,49 @@ $skills = $profile['skills'] ?? '';
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <title>Мій профіль</title>
+    <title>Мій профіль | Expert System</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-    <div class="container">
-        <a href="dashboard.php" class="btn-secondary">← Назад у кабінет</a>
-        
-        <h2>Редагування профілю</h2>
 
-        <?php if($message): ?>
-            <div class="<?= $msg_class ?>"><?= $message ?></div>
-        <?php endif; ?>
+<div class="app-layout">
+    
+    <?php include '../includes/sidebar.php'; ?>
 
-        <form method="POST" action="">
-            <label>ПІБ (Повне ім'я):</label>
-            <input type="text" name="full_name" value="<?= htmlspecialchars($full_name) ?>" required>
+    <main class="main-content">
+        <div class="page-header">
+            <div>
+                <h1>Мій профіль</h1>
+                <p style="color: var(--gray); margin-top: 5px;">Заповніть інформацію про вашу освіту та досвід для оцінювання</p>
+            </div>
+        </div>
 
-            <label>Освіта (ВНЗ, спеціальність, рік випуску):</label>
-            <textarea name="education" rows="3"><?= htmlspecialchars($education) ?></textarea>
+        <div class="card" style="max-width: 700px;">
+            <?php if($message): ?>
+                <div style="padding: 12px; border-radius: var(--radius-md); margin-bottom: 20px; font-size: 14px; background: #dcfce7; color: #166534;">
+                    <?= $message ?>
+                </div>
+            <?php endif; ?>
 
-            <label>Досвід роботи (Роки, посади, компанії):</label>
-            <textarea name="experience" rows="3"><?= htmlspecialchars($experience) ?></textarea>
+            <form method="POST" action="">
+                <label>ПІБ (Повне ім'я)</label>
+                <input type="text" name="full_name" value="<?= htmlspecialchars($full_name) ?>" required placeholder="Наприклад: Шевченко Тарас Григорович">
 
-            <label>Навички та компетенції (через кому):</label>
-            <textarea name="skills" rows="3"><?= htmlspecialchars($skills) ?></textarea>
-            <small style="color: #666;">Наприклад: PHP, MySQL, Менеджмент, Аналітика</small>
+                <label>Освіта (ВНЗ, спеціальність, рік випуску)</label>
+                <textarea name="education" rows="3" placeholder="Наприклад: КПІ ім. Ігоря Сікорського, Інженерія ПЗ, 2023"><?= htmlspecialchars($education) ?></textarea>
 
-            <br><br>
-            <button type="submit">💾 Зберегти зміни</button>
-        </form>
-    </div>
+                <label>Досвід роботи (Роки, посади, компанії)</label>
+                <textarea name="experience" rows="3" placeholder="Наприклад: 3 роки, Розробник у компанії X"><?= htmlspecialchars($experience) ?></textarea>
+
+                <label>Навички та компетенції (через кому)</label>
+                <textarea name="skills" rows="3" placeholder="Наприклад: PHP, Веб-дизайн, Аналітика"><?= htmlspecialchars($skills) ?></textarea>
+
+                <button type="submit" class="btn-primary" style="margin-top: 24px;">Зберегти зміни</button>
+            </form>
+        </div>
+    </main>
+
+</div>
+
 </body>
 </html>

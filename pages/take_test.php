@@ -2,19 +2,16 @@
 session_start();
 require_once '../config/db.php';
 
-// Перевірка: чи це Експерт
 if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'expert') {
     header("Location: dashboard.php");
     exit;
 }
 
-// Отримуємо ID тесту з посилання
 $test_id = $_GET['id'] ?? null;
 if (!$test_id) {
     die("Помилка: Тест не вибрано.");
 }
 
-// Отримуємо інформацію про тест
 $stmt = $pdo->prepare("SELECT * FROM tests WHERE id = :id");
 $stmt->execute([':id' => $test_id]);
 $test = $stmt->fetch();
@@ -23,7 +20,6 @@ if (!$test) {
     die("Помилка: Такого тесту не існує.");
 }
 
-// Отримуємо всі питання для цього тесту
 $stmt = $pdo->prepare("SELECT * FROM questions WHERE test_id = :test_id ORDER BY id ASC");
 $stmt->execute([':test_id' => $test_id]);
 $questions = $stmt->fetchAll();
@@ -32,22 +28,17 @@ $is_finished = false;
 $score = 0;
 $total_questions = count($questions);
 
-// ОБРОБКА ВІДПОВІДЕЙ (якщо експерт натиснув "Завершити тест")
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Перевіряємо кожне питання
     foreach ($questions as $q) {
         $q_id = $q['id'];
-        // Якщо користувач вибрав якийсь варіант для цього питання
         if (isset($_POST['question_' . $q_id])) {
             $user_answer = $_POST['question_' . $q_id];
-            // Порівнюємо відповідь користувача з правильною
             if ($user_answer === $q['correct_option']) {
-                $score++; // Додаємо 1 бал
+                $score++; 
             }
         }
     }
 
-    // Зберігаємо результат у базу даних
     $sql = "INSERT INTO test_results (test_id, user_id, score, total_questions) 
             VALUES (:test_id, :user_id, :score, :total)";
     $stmt = $pdo->prepare($sql);
@@ -58,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ':total' => $total_questions
     ]);
 
-    $is_finished = true; // Змінюємо статус, щоб показати результати замість питань
+    $is_finished = true; 
 }
 ?>
 
@@ -66,66 +57,108 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <title>Проходження тесту: <?= htmlspecialchars($test['title']) ?></title>
+    <title>Проходження тесту | Expert System</title>
     <link rel="stylesheet" href="../css/style.css">
     <style>
-        .question-block {
-            background: #fff;
-            padding: 20px;
-            margin-bottom: 20px;
-            border-radius: 8px;
-            border: 1px solid #dee2e6;
+        .question-card {
+            background: var(--white);
+            padding: 32px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 24px;
+            border: 1px solid var(--gray-light);
         }
         .question-text {
-            font-weight: bold;
-            font-size: 1.1em;
-            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--dark-blue);
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--bg-light);
         }
         .option-label {
-            display: block;
-            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            margin-bottom: 12px;
+            border: 1px solid var(--gray-light);
+            border-radius: var(--radius-md);
             cursor: pointer;
-            padding: 8px;
-            border-radius: 4px;
+            transition: 0.2s;
+            background: var(--bg-light);
+            font-weight: 500;
         }
         .option-label:hover {
-            background: #f8f9fa;
+            border-color: var(--primary-blue);
+            background: var(--light-blue);
         }
-        .result-box {
+        .option-label input[type="radio"] {
+            margin-right: 12px;
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary-blue);
+            cursor: pointer;
+        }
+        .result-card {
             text-align: center;
-            background: #d4edda;
-            color: #155724;
-            padding: 30px;
-            border-radius: 8px;
-            border: 1px solid #c3e6cb;
-            margin-top: 20px;
+            padding: 48px;
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid #bbf7d0;
+            max-width: 600px;
+            margin: 40px auto;
         }
-        .result-box h1 { margin-top: 0; }
+        .score-circle-green {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: #16a34a;
+            color: white;
+            font-size: 48px;
+            font-weight: 700;
+            margin: 24px 0;
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        
+
+<div class="app-layout">
+    
+    <?php include '../includes/sidebar.php'; ?>
+
+    <main class="main-content">
         <?php if ($is_finished): ?>
-            <div class="result-box">
-                <h1>Тест завершено!</h1>
-                <p>Ваш результат:</p>
-                <h2 style="font-size: 48px; margin: 10px 0;"><?= $score ?> / <?= $total_questions ?></h2>
-                <p>Дані успішно збережено в системі.</p>
-                <br>
-                <a href="tests_list.php" class="btn-secondary" style="background: #007bff;">Повернутися до списку тестів</a>
+            
+            <div class="result-card">
+                <h1 style="color: #16a34a; margin-top: 0; font-size: 28px;">Тестування завершено!</h1>
+                <p style="color: var(--gray-dark); font-size: 16px;">Ваш результат:</p>
+                
+                <div class="score-circle-green">
+                    <?= $score ?> / <?= $total_questions ?>
+                </div>
+                
+                <p style="color: var(--dark); font-weight: 500; margin-bottom: 32px; font-size: 16px;">Дані успішно збережено в системі.</p>
+                
+                <a href="tests_list.php" class="btn-primary" style="padding: 14px 28px; font-size: 16px; text-decoration: none; display: inline-block;">Повернутися до списку тестів</a>
             </div>
 
         <?php else: ?>
-            <a href="tests_list.php" class="btn-secondary">← Скасувати і вийти</a>
             
-            <h2><?= htmlspecialchars($test['title']) ?></h2>
-            <p><?= htmlspecialchars($test['description']) ?></p>
-            <hr>
+            <div class="page-header">
+                <div>
+                    <h1><?= htmlspecialchars($test['title']) ?></h1>
+                    <p style="color: var(--gray); margin-top: 5px;"><?= htmlspecialchars($test['description']) ?></p>
+                </div>
+            </div>
 
-            <form method="POST" action="">
+            <form method="POST" action="" style="max-width: 800px;">
                 <?php foreach ($questions as $index => $q): ?>
-                    <div class="question-block">
+                    <div class="question-card">
                         <div class="question-text">
                             <?= ($index + 1) ?>. <?= htmlspecialchars($q['question_text']) ?>
                         </div>
@@ -149,10 +182,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     </div>
                 <?php endforeach; ?>
 
-                <button type="submit" style="background: #28a745; font-size: 1.1em; padding: 15px;">✅ Завершити тест та отримати результат</button>
+                <div style="text-align: left; margin-top: 32px;">
+                    <button type="submit" class="btn-primary" style="padding: 16px 32px; font-size: 16px; border-radius: 50px;">
+                        Завершити тест та отримати результат
+                    </button>
+                </div>
             </form>
+            
         <?php endif; ?>
+    </main>
+</div>
 
-    </div>
 </body>
 </html>

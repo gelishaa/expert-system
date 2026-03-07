@@ -28,30 +28,39 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <title>Вхід у систему</title>
+    <title>Вхід | Expert System</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
-    <div class="container auth-container">
-        <h2>Вхід у систему</h2>
+<body class="auth-wrapper">
+
+    <div class="auth-card">
+        <div style="text-align: center; margin-bottom: 32px;">
+            <div class="logo" style="justify-content: center; padding: 0; font-size: 28px;">
+                <span style="color: var(--primary-blue);">●</span> Expert System
+            </div>
+            <p style="color: var(--gray); margin-top: 5px;">З поверненням! Будь ласка, увійдіть.</p>
+        </div>
         
         <?php if($message): ?>
-            <div class="error"><?= $message ?></div>
+            <div class="error" style="background: #fee2e2; color: #b91c1c; padding: 12px; border-radius: var(--radius-md); margin-bottom: 20px; font-size: 14px; text-align: center;">
+                <?= $message ?>
+            </div>
         <?php endif; ?>
 
         <form method="POST" action="">
-            <label>Email:</label>
-            <input type="email" name="email" required placeholder="example@mail.com">
+            <label>Email адреса</label>
+            <input type="email" name="email" required placeholder="name@example.com">
 
-            <label>Пароль:</label>
-            <input type="password" name="password" required placeholder="Ваш пароль">
+            <label>Пароль</label>
+            <input type="password" name="password" required placeholder="••••••••">
 
-            <button type="submit">Увійти</button>
+            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 24px; padding: 14px; font-size: 16px;">Увійти в систему</button>
         </form>
         
-        <p style="margin-top: 20px;">
-            Немає акаунту? <a href="register.php">Зареєструватися</a>
+        <p style="margin-top: 24px; text-align: center; font-size: 14px; color: var(--gray);">
+            Немає акаунту? <a href="register.php" style="font-weight: 600;">Зареєструватися</a>
         </p>
     </div>
+
 </body>
 </html>

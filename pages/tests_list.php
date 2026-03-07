@@ -2,14 +2,11 @@
 session_start();
 require_once '../config/db.php';
 
-// Перевірка: чи це Експерт
 if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'expert') {
     header("Location: dashboard.php");
     exit;
 }
 
-// Запит у БД: беремо всі тести, і рахуємо скільки в них питань.
-// Показуємо тільки ті тести, де кількість питань більше 0.
 $sql = "SELECT t.id, t.title, t.description, COUNT(q.id) as q_count 
         FROM tests t 
         LEFT JOIN questions q ON t.id = q.test_id 
@@ -23,41 +20,47 @@ $tests = $stmt->fetchAll();
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <title>Доступні тести</title>
+    <title>Доступні тести | Expert System</title>
     <link rel="stylesheet" href="../css/style.css">
-    <style>
-        .test-card {
-            background: #fff;
-            border: 1px solid #ddd;
-            padding: 20px;
-            margin-bottom: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-        }
-        .test-card h3 { margin-top: 0; color: #007bff; }
-        .test-meta { color: #666; font-size: 0.9em; margin-bottom: 15px; }
-    </style>
 </head>
 <body>
-    <div class="container">
-        <a href="dashboard.php" class="btn-secondary">← Назад у кабінет</a>
-        
-        <h2>Доступні тести для перевірки знань</h2>
-        <p>Оберіть тест зі списку нижче, щоб підтвердити свою компетентність.</p>
 
-        <?php if (count($tests) === 0): ?>
-            <p>Наразі немає доступних тестів. Зверніться до адміністратора.</p>
-        <?php else: ?>
-            <?php foreach ($tests as $test): ?>
-                <div class="test-card">
-                    <h3><?= htmlspecialchars($test['title']) ?></h3>
-                    <p class="test-meta">Кількість питань: <strong><?= $test['q_count'] ?></strong></p>
-                    <p><?= htmlspecialchars($test['description']) ?></p>
-                    
-                    <a href="take_test.php?id=<?= $test['id'] ?>" style="display: inline-block; background: #28a745; color: white; padding: 10px 15px; text-decoration: none; border-radius: 4px;">Почати тестування ▶</a>
+<div class="app-layout">
+    
+    <?php include '../includes/sidebar.php'; ?>
+
+    <main class="main-content">
+        <div class="page-header">
+            <div>
+                <h1>Доступні тести</h1>
+                <p style="color: var(--gray); margin-top: 5px;">Оберіть тест зі списку нижче, щоб підтвердити свою компетентність.</p>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 24px;">
+            <?php if (count($tests) === 0): ?>
+                <div class="card" style="grid-column: 1 / -1;">
+                    <p style="color: var(--gray-dark);">Наразі немає доступних тестів. Зверніться до адміністратора.</p>
                 </div>
-            <?php endforeach; ?>
-        <?php endif; ?>
-    </div>
+            <?php else: ?>
+                <?php foreach ($tests as $test): ?>
+                    <div class="card" style="display: flex; flex-direction: column;">
+                        <h3 style="margin-top: 0; margin-bottom: 8px; font-size: 20px;"><?= htmlspecialchars($test['title']) ?></h3>
+                        <p style="color: var(--primary-blue); font-size: 14px; font-weight: 600; margin-top: 0;">
+                            Питань у тесті: <?= $test['q_count'] ?>
+                        </p>
+                        <p style="color: var(--gray-dark); margin-bottom: 24px; flex-grow: 1;">
+                            <?= htmlspecialchars($test['description']) ?>
+                        </p>
+                        
+                        <a href="take_test.php?id=<?= $test['id'] ?>" class="btn-primary" style="text-align: center;">Почати тестування ▶</a>
+                    </div>
+                <?php endforeach; ?>
+            <?php endif; ?>
+        </div>
+
+    </main>
+</div>
+
 </body>
 </html>

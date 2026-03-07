@@ -2,20 +2,17 @@
 session_start();
 require_once '../config/db.php';
 
-// Перевірка прав (тільки адмін)
 if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
     header("Location: dashboard.php");
     exit;
 }
 
-// Отримуємо ID тесту з адресного рядка (URL)
 $test_id = $_GET['test_id'] ?? null;
 
 if (!$test_id) {
     die("Помилка: Тест не знайдено.");
 }
 
-// Отримуємо інформацію про тест, щоб вивести його назву
 $stmt = $pdo->prepare("SELECT title FROM tests WHERE id = :id");
 $stmt->execute([':id' => $test_id]);
 $test = $stmt->fetch();
@@ -27,7 +24,6 @@ if (!$test) {
 $message = '';
 $msg_class = '';
 
-// Обробка форми: збереження нового питання в базу
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $question_text = trim($_POST['question_text']);
     $option_a = trim($_POST['option_a']);
@@ -57,7 +53,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// Отримуємо всі вже існуючі питання для цього тесту (щоб показати їх списком)
 $stmt = $pdo->prepare("SELECT * FROM questions WHERE test_id = :test_id ORDER BY id ASC");
 $stmt->execute([':test_id' => $test_id]);
 $questions = $stmt->fetchAll();
