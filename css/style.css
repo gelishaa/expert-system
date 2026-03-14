@@ -1,10 +1,7 @@
-/* --- ІМПОРТ ШРИФТУ --- */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-/* --- CSS ЗМІННІ (Палітра з твого дизайну) --- */
 :root {
-    /* Кольори */
-    --primary-blue: #0047FF; /* Яскравий синій для кнопок */
+    --primary-blue: #0047FF;
     --dark-blue: #03369D;
     --light-blue: #DFE9FF;
     --dark: #131415;
@@ -14,19 +11,16 @@
     --bg-light: #F2F4F7;
     --white: #FFFFFF;
     
-    /* Акцентні кольори для карток (як на референсі) */
     --accent-purple: #9b81f5;
     --accent-peach: #ffe0c2;
     --accent-yellow: #dfff4f;
 
-    /* Радіуси та тіні */
     --radius-lg: 16px;
     --radius-md: 8px;
     --shadow-sm: 0 2px 4px rgba(19, 20, 21, 0.05);
     --shadow-md: 0 8px 16px rgba(19, 20, 21, 0.08);
 }
 
-/* --- ЗАГАЛЬНІ НАЛАШТУВАННЯ --- */
 body {
     font-family: 'Inter', sans-serif;
     background-color: var(--bg-light);
@@ -39,13 +33,11 @@ body {
 a { text-decoration: none; color: var(--primary-blue); transition: 0.3s; }
 a:hover { color: var(--dark-blue); }
 
-/* --- ГОЛОВНА СІТКА (SIDEBAR + CONTENT) --- */
 .app-layout {
     display: flex;
     min-height: 100vh;
 }
 
-/* --- БОКОВА ПАНЕЛЬ (SIDEBAR) --- */
 .sidebar {
     width: 260px;
     background-color: var(--white);
@@ -106,10 +98,9 @@ a:hover { color: var(--dark-blue); }
     font-weight: 600;
 }
 
-/* --- РОБОЧА ОБЛАСТЬ (MAIN CONTENT) --- */
 .main-content {
     flex-grow: 1;
-    margin-left: 260px; /* Зсув на ширину сайдбару */
+    margin-left: 260px; 
     padding: 32px 48px;
 }
 
@@ -125,7 +116,6 @@ a:hover { color: var(--dark-blue); }
     margin: 0;
 }
 
-/* --- КАРТКИ (CARDS) --- */
 .card {
     background: var(--white);
     border-radius: var(--radius-lg);
@@ -134,7 +124,6 @@ a:hover { color: var(--dark-blue); }
     margin-bottom: 24px;
 }
 
-/* Кольорові картки для статистики */
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -160,7 +149,6 @@ a:hover { color: var(--dark-blue); }
 .bg-yellow { background-color: var(--accent-yellow); }
 .bg-dark { background-color: var(--dark); color: white; }
 
-/* --- ФОРМИ ТА КНОПКИ --- */
 button, .btn-primary {
     background-color: var(--primary-blue);
     color: var(--white);
@@ -177,7 +165,6 @@ button:hover, .btn-primary:hover {
     background-color: var(--dark-blue);
 }
 
-/* Центрований контейнер для авторизації */
 .auth-wrapper {
     display: flex;
     align-items: center;
@@ -194,17 +181,16 @@ button:hover, .btn-primary:hover {
     width: 100%;
     max-width: 400px;
 }
-/* --- ФОРМИ ТА ІНПУТИ --- */
+
 label {
     display: block;
     font-size: 14px;
     color: var(--gray-dark);
     margin-bottom: 6px;
-    margin-top: 16px; /* Відступ від попереднього поля */
+    margin-top: 16px;
     font-weight: 500;
 }
 
-/* Прибираємо margin-top у першого лейблу у формі */
 form label:first-of-type {
     margin-top: 0;
 }
@@ -219,7 +205,7 @@ textarea {
     padding: 12px 16px;
     border: 1px solid var(--gray-light);
     border-radius: var(--radius-md);
-    box-sizing: border-box; /* Щоб поля не вилазили за краї картки */
+    box-sizing: border-box; 
     font-family: 'Inter', sans-serif;
     font-size: 14px;
     transition: 0.2s;
