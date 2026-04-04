@@ -36,11 +36,46 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <!DOCTYPE html>
 <html lang="uk">
+    <script>
+    if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+    }
+</script>
 <head>
     <meta charset="UTF-8">
     <title>Реєстрація | Expert System</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
+<button id="theme-toggle" style="position: absolute; top: 24px; right: 24px; background: transparent; border: 1px solid var(--gray-light); color: var(--dark); padding: 8px 16px; border-radius: var(--radius-md); cursor: pointer; font-size: 13px; font-weight: 500; transition: 0.2s;">
+    🌙 Темна тема
+</button>
+
+<script>
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    
+    function updateBtnText(theme) {
+        if (theme === 'dark') {
+            themeToggleBtn.innerText = '☀️ Світла тема';
+            themeToggleBtn.style.background = 'var(--bg-light)';
+        } else {
+            themeToggleBtn.innerText = '🌙 Темна тема';
+            themeToggleBtn.style.background = 'transparent';
+        }
+    }
+
+    if (localStorage.getItem('theme') === 'dark') {
+        updateBtnText('dark');
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+        let currentTheme = document.documentElement.getAttribute('data-theme');
+        let newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        
+        document.documentElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        updateBtnText(newTheme);
+    });
+</script>
 <body class="auth-wrapper">
 
     <div class="auth-card">

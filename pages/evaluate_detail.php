@@ -21,7 +21,15 @@ if (!$expert) {
     die("Експерта не існує або профіль не заповнено.");
 }
 
-$stmt = $pdo->prepare("SELECT SUM(score) as total_score, SUM(total_questions) as max_score FROM test_results WHERE user_id = :id");
+$stmt = $pdo->prepare("
+    SELECT SUM(best_score) as total_score, SUM(t_questions) as max_score 
+    FROM (
+        SELECT MAX(score) as best_score, MAX(total_questions) as t_questions 
+        FROM test_results 
+        WHERE user_id = :id 
+        GROUP BY test_id
+    ) as unique_tests
+");
 $stmt->execute([':id' => $expert_id]);
 $test_data = $stmt->fetch();
 
@@ -30,6 +38,17 @@ if ($test_data['max_score'] > 0) {
     $percent = $test_data['total_score'] / $test_data['max_score'];
     $auto_test_score_10 = round($percent * 10, 1); 
 }
+
+$stmt_list = $pdo->prepare("
+    SELECT t.title, MAX(tr.score) as max_score, MAX(tr.total_questions) as total_questions 
+    FROM test_results tr 
+    JOIN tests t ON tr.test_id = t.id 
+    WHERE tr.user_id = :id 
+    GROUP BY t.id, t.title 
+    ORDER BY t.title ASC
+");
+$stmt_list->execute([':id' => $expert_id]);
+$individual_tests = $stmt_list->fetchAll();
 
 $message = '';
 
@@ -70,8 +89,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         .data-box { background: var(--bg-light); padding: 16px; border-radius: var(--radius-md); margin-bottom: 16px; border: 1px solid var(--gray-light); }
         .data-box h4 { margin: 0 0 8px 0; font-size: 14px; color: var(--gray-dark); text-transform: uppercase; letter-spacing: 0.5px; }
         .data-box p { margin: 0; font-size: 15px; color: var(--dark); line-height: 1.6; }
-        .score-display { background: var(--light-blue); color: var(--dark-blue); padding: 24px; border-radius: var(--radius-md); text-align: center; margin-bottom: 24px; }
+        
+        .score-display { background: var(--bg-light); color: var(--dark); border: 1px solid var(--gray-light); padding: 24px; border-radius: var(--radius-md); text-align: center; margin-bottom: 24px; }
         .score-display .big-score { font-size: 36px; font-weight: 700; margin-top: 8px; }
+        
+        .test-list-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--gray-light); font-size: 14px; }
+        .test-list-item:last-child { border-bottom: none; padding-bottom: 0; }
+        
         @media (max-width: 900px) { .eval-grid { grid-template-columns: 1fr; } }
     </style>
 </head>
@@ -119,8 +143,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <h3>Панель Оцінювача</h3>
                 
                 <div class="score-display">
-                    <div style="font-size: 14px; font-weight: 600; text-transform: uppercase;">Автоматичний бал за тести</div>
+                    <div style="font-size: 14px; font-weight: 600; text-transform: uppercase; color: var(--gray-dark);">Загальний бал за тести</div>
                     <div class="big-score"><?= $auto_test_score_10 ?> <span style="font-size: 20px; color: var(--primary-blue);">/ 10</span></div>
+                    
+                    <div style="margin-top: 20px; border-top: 1px solid var(--gray-light); padding-top: 16px; text-align: left;">
+                        <div style="font-size: 12px; font-weight: 600; color: var(--gray); text-transform: uppercase; margin-bottom: 8px;">Найкращі результати за унікальними тестами:</div>
+                        
+                        <?php if (empty($individual_tests)): ?>
+                            <div style="font-size: 13px; color: var(--gray-dark); font-style: italic;">Експерт ще не пройшов жодного тесту.</div>
+                        <?php else: ?>
+                            <?php foreach ($individual_tests as $t): ?>
+                                <div class="test-list-item">
+                                    <span style="color: var(--dark);"><?= htmlspecialchars($t['title']) ?></span>
+                                    <span style="color: var(--primary-blue); font-weight: 600;"><?= $t['max_score'] ?> / <?= $t['total_questions'] ?></span>
+                                </div>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    </div>
                 </div>
 
                 <form method="POST" action="">

@@ -15,8 +15,10 @@ $sidebar_role_name = $roles_ukr[$sidebar_role] ?? $sidebar_role;
     }
 </script>
 <aside class="sidebar">
-    <div class="logo">
-        <span style="color: var(--primary-blue);">●</span> Expert System
+   <div class="logo">
+        <a href="dashboard.php" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 8px;">
+            <span style="color: var(--primary-blue);">●</span> Expert System
+        </a>
     </div>
     
     <ul class="nav-menu">
