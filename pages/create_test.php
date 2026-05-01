@@ -13,15 +13,16 @@ $msg_class = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $title = trim($_POST['title']);
     $description = trim($_POST['description']);
-    $admin_id = $_SESSION['user_id'];
+    $weight = (float) $_POST['weight']; 
 
     if (!empty($title)) {
-        $sql = "INSERT INTO tests (title, description, created_by) VALUES (:title, :description, :created_by)";
+        $sql = "INSERT INTO tests (title, description, weight, created_by) VALUES (:title, :description, :weight, :created_by)";
         $stmt = $pdo->prepare($sql);
         $stmt->execute([
             ':title' => $title,
             ':description' => $description,
-            ':created_by' => $admin_id
+            ':weight' => $weight,
+            ':created_by' => $_SESSION['user_id']
         ]);
 
         $new_test_id = $pdo->lastInsertId();
@@ -69,11 +70,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 <label>Опис тесту</label>
                 <textarea name="description" rows="3" placeholder="Про що цей тест?"></textarea>
-
+                
+                <label>Ваговий коефіцієнт (від 0.01 до 1.00):</label>
+                <input type="number" name="weight" min="0.01" max="1.00" step="0.01" value="0.50" required>
+                
                 <button type="submit" class="btn-primary" style="margin-top: 24px;">Зберегти в базу даних</button>
             </form>
-
-            </div>
+        </div>
     </main>
 
 </div>

@@ -37,20 +37,6 @@ $total_passes = count($results);
     <meta charset="UTF-8">
     <title>Керування тестами | Expert System</title>
     <link rel="stylesheet" href="../css/style.css">
-    <style>
-        .modern-table { width: 100%; border-collapse: collapse; text-align: left; }
-        .modern-table th { background-color: var(--bg-light); color: var(--gray-dark); padding: 16px; font-weight: 600; font-size: 14px; border-bottom: 2px solid var(--gray-light); }
-        .modern-table td { padding: 16px; border-bottom: 1px solid var(--gray-light); font-size: 14px; color: var(--dark); vertical-align: middle; }
-        .modern-table tr:hover { background-color: #f8fafc; }
-        .btn-danger { background: #ef4444; color: white; padding: 6px 12px; border-radius: var(--radius-md); font-size: 13px; font-weight: 500; transition: 0.2s; border: none; cursor: pointer; text-decoration: none; }
-        .btn-danger:hover { background: #dc2626; }
-        .btn-edit { background: var(--primary-blue); color: white; padding: 6px 12px; border-radius: var(--radius-md); font-size: 13px; font-weight: 500; transition: 0.2s; text-decoration: none; margin-right: 8px; display: inline-block; }
-        .btn-edit:hover { background: var(--dark-blue); }
-        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
-        .stat-box { background: var(--white); padding: 24px; border-radius: var(--radius-lg); border: 1px solid var(--gray-light); display: flex; align-items: center; justify-content: space-between; }
-        .stat-box .number { font-size: 32px; font-weight: 700; color: var(--primary-blue); }
-        .badge-score { background: #dcfce7; color: #166534; padding: 4px 10px; border-radius: 50px; font-weight: 600; font-size: 12px; }
-    </style>
 </head>
 <body>
 <div class="app-layout">
@@ -69,7 +55,7 @@ $total_passes = count($results);
             </div>
         <?php endif; ?>
 
-        <div class="stats-grid">
+        <div class="stats-grid" style="grid-template-columns: 1fr 1fr;">
             <div class="stat-box">
                 <div>
                     <div style="color: var(--gray-dark); font-size: 14px; font-weight: 500; margin-bottom: 8px;">Всього створено тестів</div>

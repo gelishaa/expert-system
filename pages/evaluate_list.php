@@ -21,15 +21,6 @@ $experts = $stmt->fetchAll();
     <meta charset="UTF-8">
     <title>Список експертів | Expert System</title>
     <link rel="stylesheet" href="../css/style.css">
-    <style>
-        .modern-table { width: 100%; border-collapse: collapse; text-align: left; }
-        .modern-table th { background-color: var(--bg-light); color: var(--gray-dark); padding: 16px; font-weight: 600; font-size: 14px; border-bottom: 2px solid var(--gray-light); }
-        .modern-table td { padding: 16px; border-bottom: 1px solid var(--gray-light); font-size: 14px; color: var(--dark); vertical-align: middle; }
-        .modern-table tr:hover { background-color: #f8fafc; }
-        
-        .btn-action { background: var(--primary-blue); color: white; padding: 8px 16px; border-radius: var(--radius-md); font-size: 13px; font-weight: 500; transition: 0.2s; border: none; cursor: pointer; display: inline-block; }
-        .btn-action:hover { background: var(--dark-blue); }
-    </style>
 </head>
 <body>
 

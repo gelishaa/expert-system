@@ -82,16 +82,6 @@ $questions = $stmt->fetchAll();
     <meta charset="UTF-8">
     <title>Редагування тесту | Expert System</title>
     <link rel="stylesheet" href="../css/style.css">
-    <style>
-        .grid-2-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-        .question-item { padding: 16px; border: 1px solid var(--gray-light); border-radius: var(--radius-md); margin-bottom: 16px; display: flex; justify-content: space-between; align-items: flex-start; background: var(--white); }
-        .question-content { flex-grow: 1; padding-right: 16px; }
-        .btn-danger { background: #ef4444; color: white; padding: 6px 12px; border-radius: var(--radius-md); font-size: 13px; font-weight: 500; transition: 0.2s; border: none; cursor: pointer; text-decoration: none; display: inline-block; white-space: nowrap; }
-        .btn-danger:hover { background: #dc2626; }
-        .btn-edit { background: var(--primary-blue); color: white; padding: 6px 12px; border-radius: var(--radius-md); font-size: 13px; font-weight: 500; transition: 0.2s; text-decoration: none; display: inline-block; white-space: nowrap; margin-right: 8px; }
-        .btn-edit:hover { background: var(--dark-blue); }
-        .section-title { font-size: 18px; color: var(--dark-blue); margin-top: 0; margin-bottom: 16px; border-bottom: 2px solid var(--bg-light); padding-bottom: 8px; }
-    </style>
 </head>
 <body>
 <div class="app-layout">

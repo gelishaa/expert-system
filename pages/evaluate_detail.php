@@ -17,6 +17,14 @@ $stmt = $pdo->prepare("SELECT u.email, p.* FROM users u LEFT JOIN expert_profile
 $stmt->execute([':id' => $expert_id]);
 $expert = $stmt->fetch();
 
+$stmt = $pdo->prepare("SELECT * FROM evaluation_criteria WHERE group_type = 'education'");
+$stmt->execute();
+$education_criteria = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+$stmt = $pdo->prepare("SELECT * FROM evaluation_criteria WHERE group_type = 'experience'");
+$stmt->execute();
+$experience_criteria = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
 if (!$expert) {
     die("Експерта не існує або профіль не заповнено.");
 }
@@ -83,21 +91,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <title>Оцінювання експерта | Expert System</title>
     <link rel="stylesheet" href="../css/style.css">
-    <style>
-        .eval-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-        .info-section h3 { font-size: 18px; margin-top: 0; margin-bottom: 16px; color: var(--dark-blue); }
-        .data-box { background: var(--bg-light); padding: 16px; border-radius: var(--radius-md); margin-bottom: 16px; border: 1px solid var(--gray-light); }
-        .data-box h4 { margin: 0 0 8px 0; font-size: 14px; color: var(--gray-dark); text-transform: uppercase; letter-spacing: 0.5px; }
-        .data-box p { margin: 0; font-size: 15px; color: var(--dark); line-height: 1.6; }
-        
-        .score-display { background: var(--bg-light); color: var(--dark); border: 1px solid var(--gray-light); padding: 24px; border-radius: var(--radius-md); text-align: center; margin-bottom: 24px; }
-        .score-display .big-score { font-size: 36px; font-weight: 700; margin-top: 8px; }
-        
-        .test-list-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--gray-light); font-size: 14px; }
-        .test-list-item:last-child { border-bottom: none; padding-bottom: 0; }
-        
-        @media (max-width: 900px) { .eval-grid { grid-template-columns: 1fr; } }
-    </style>
 </head>
 <body>
 
@@ -162,20 +155,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     </div>
                 </div>
 
-                <form method="POST" action="">
-                    <div style="margin-bottom: 16px; font-size: 14px; color: var(--gray-dark);">
-                        Оцініть дані експерта за шкалою від 0 до 10:
-                    </div>
-                    
-                    <label>Оцінка за Освіту (0 - 10):</label>
-                    <input type="number" name="education_score" min="0" max="10" step="0.5" required>
+                <form method="POST" action="math_algo.php">
+                    <input type="hidden" name="expert_id" value="<?= $expert_id ?>">
+                    <input type="hidden" name="evaluator_id" value="<?= $_SESSION['user_id'] ?>">
 
-                    <label>Оцінка за Досвід (0 - 10):</label>
-                    <input type="number" name="experience_score" min="0" max="10" step="0.5" required>
+                    <h4 style="margin-bottom: 10px; margin-top: 20px; color: var(--primary-blue);">Група: Освіта</h4>
+                    <?php if (empty($education_criteria)): ?>
+                        <p style="color: var(--gray); font-size: 14px;">Критерії ще не додані адміністратором.</p>
+                    <?php else: ?>
+                        <?php foreach ($education_criteria as $criterion): ?>
+                            <label><?= htmlspecialchars($criterion['question_text']) ?> (Вага: <?= $criterion['weight'] ?>)</label>
+                            <input type="number" name="criteria_scores[<?= $criterion['id'] ?>]" min="0" max="10" step="0.1" required placeholder="Від 0 до 10">
+                        <?php endforeach; ?>
+                    <?php endif; ?>
 
-                    <button type="submit" class="btn-primary" style="width: 100%; margin-top: 24px; font-size: 16px; padding: 14px;">
-                        Розрахувати компетентність
-                    </button>
+                    <h4 style="margin-bottom: 10px; margin-top: 20px; color: var(--primary-blue);">Група: Досвід роботи</h4>
+                    <?php if (empty($experience_criteria)): ?>
+                        <p style="color: var(--gray); font-size: 14px;">Критерії ще не додані адміністратором.</p>
+                    <?php else: ?>
+                        <?php foreach ($experience_criteria as $criterion): ?>
+                            <label><?= htmlspecialchars($criterion['question_text']) ?> (Вага: <?= $criterion['weight'] ?>)</label>
+                            <input type="number" name="criteria_scores[<?= $criterion['id'] ?>]" min="0" max="10" step="0.1" required placeholder="Від 0 до 10">
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+
+                    <button type="submit" class="btn-primary" style="margin-top: 24px; width: 100%;">Зберегти оцінки та розрахувати компетентність</button>
                 </form>
             </div>
         </div>

@@ -27,6 +27,7 @@ $sidebar_role_name = $roles_ukr[$sidebar_role] ?? $sidebar_role;
         <?php if ($sidebar_role === 'admin'): ?>
             <li><a href="create_test.php" class="<?= $current_page == 'create_test.php' ? 'active' : '' ?>">Створити тест</a></li>
             <li><a href="manage_tests.php" class="<?= $current_page == 'manage_tests.php' ? 'active' : '' ?>">Керування тестами</a></li>
+            <li><a href="../pages/manage_criteria.php">Критерії </a></li>
             <li><a href="manage_users.php" class="<?= $current_page == 'manage_users.php' ? 'active' : '' ?>">Користувачі</a></li>
         <?php elseif ($sidebar_role === 'expert'): ?>
             <li><a href="profile.php" class="<?= $current_page == 'profile.php' ? 'active' : '' ?>">Мій профіль</a></li>

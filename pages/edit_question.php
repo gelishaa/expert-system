@@ -65,9 +65,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <title>Редагування питання | Expert System</title>
     <link rel="stylesheet" href="../css/style.css">
-    <style>
-        .grid-2-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    </style>
 </head>
 <body>
 <div class="app-layout">

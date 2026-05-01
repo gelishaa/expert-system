@@ -83,12 +83,6 @@ if ($role === 'admin' || $role === 'evaluator') {
     <meta charset="UTF-8">
     <title>Дашборд | Expert System</title>
     <link rel="stylesheet" href="../css/style.css">
-    <style>
-        .activity-item { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--gray-light); }
-        .activity-item:last-child { border-bottom: none; padding-bottom: 0; }
-        .link-card { text-decoration: none; display: block; transition: transform 0.2s; }
-        .link-card:hover { transform: translateY(-2px); }
-    </style>
 </head>
 <body>
 <div class="app-layout">

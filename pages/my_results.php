@@ -26,56 +26,6 @@ $evaluation = $stmt->fetch();
     <meta charset="UTF-8">
     <title>Мої результати | Expert System</title>
     <link rel="stylesheet" href="../css/style.css">
-    <style>
-        .report-card {
-            background: var(--white);
-            padding: 48px;
-            border: 1px solid var(--gray-light);
-            border-radius: var(--radius-lg);
-            text-align: center;
-            box-shadow: var(--shadow-sm);
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        .score-circle {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 160px;
-            height: 160px;
-            border-radius: 50%;
-            background: var(--primary-blue); 
-            color: var(--white);
-            font-size: 56px;
-            font-weight: 700;
-            margin: 32px 0;
-            box-shadow: var(--shadow-md);
-        }
-        .details-table {
-            width: 100%;
-            max-width: 600px;
-            margin: 24px auto;
-            border-collapse: collapse;
-        }
-        .details-table th, .details-table td {
-            padding: 16px;
-            border-bottom: 1px solid var(--gray-light);
-            text-align: left;
-            font-size: 16px;
-        }
-        .details-table th {
-            color: var(--gray-dark);
-            font-weight: 500;
-        }
-        
-        @media print {
-            body { background: white; margin: 0; padding: 0; }
-            .sidebar { display: none !important; } 
-            .main-content { margin-left: 0 !important; padding: 0 !important; } 
-            .no-print { display: none !important; } 
-            .report-card { border: none; box-shadow: none; padding: 0; max-width: 100%; }
-        }
-    </style>
 </head>
 <body>
 

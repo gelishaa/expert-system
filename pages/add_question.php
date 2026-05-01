@@ -64,23 +64,6 @@ $questions = $stmt->fetchAll();
     <meta charset="UTF-8">
     <title>Додавання питань | Expert System</title>
     <link rel="stylesheet" href="../css/style.css">
-    <style>
-        .grid-2-col {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-        }
-        .question-list {
-            margin-top: 32px;
-        }
-        .question-item {
-            padding: 16px;
-            border-bottom: 1px solid var(--gray-light);
-        }
-        .question-item:last-child {
-            border-bottom: none;
-        }
-    </style>
 </head>
 <body>
 

@@ -37,20 +37,6 @@ $roles_ukr = [
     <meta charset="UTF-8">
     <title>Керування користувачами | Expert System</title>
     <link rel="stylesheet" href="../css/style.css">
-    <style>
-        .modern-table { width: 100%; border-collapse: collapse; text-align: left; }
-        .modern-table th { background-color: var(--bg-light); color: var(--gray-dark); padding: 16px; font-weight: 600; font-size: 14px; border-bottom: 2px solid var(--gray-light); }
-        .modern-table td { padding: 16px; border-bottom: 1px solid var(--gray-light); font-size: 14px; color: var(--dark); vertical-align: middle; }
-        .modern-table tr:hover { background-color: #f8fafc; }
-        
-        .badge { padding: 6px 12px; border-radius: 50px; font-size: 12px; font-weight: 600; display: inline-block; }
-        .badge-admin { background: #fee2e2; color: #b91c1c; } 
-        .badge-expert { background: #e0e7ff; color: #3730a3; } 
-        .badge-evaluator { background: #fef3c7; color: #92400e; } 
-        
-        .btn-danger { background: #ef4444; color: white; padding: 8px 16px; border-radius: var(--radius-md); font-size: 13px; font-weight: 500; transition: 0.2s; border: none; cursor: pointer; }
-        .btn-danger:hover { background: #dc2626; }
-    </style>
 </head>
 <body>
 
