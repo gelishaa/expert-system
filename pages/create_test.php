@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <title>Створити тест | Expert System</title>
+    <title>Створення тесту | Expert System</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>

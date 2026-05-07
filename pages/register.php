@@ -98,7 +98,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <label>ПІБ (Повне ім'я)</label>
             <input type="text" name="username" required placeholder="Іванов Іван">
 
-            <label>Email адреса</label>
+            <label>Email</label>
             <input type="email" name="email" required placeholder="name@example.com">
 
             <label>Пароль</label>

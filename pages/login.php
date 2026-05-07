@@ -83,7 +83,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php endif; ?>
 
         <form method="POST" action="">
-            <label>Email адреса</label>
+            <label>Email</label>
             <input type="email" name="email" required placeholder="name@example.com">
 
             <label>Пароль</label>

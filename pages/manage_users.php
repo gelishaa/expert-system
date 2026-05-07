@@ -35,7 +35,7 @@ $roles_ukr = [
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <title>Керування користувачами | Expert System</title>
+    <title>Користувачі | Expert System</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
@@ -65,7 +65,7 @@ $roles_ukr = [
                         <tr>
                             <th>ID</th>
                             <th>ПІБ (Ім'я)</th>
-                            <th>Email адреса</th>
+                            <th>Email</th>
                             <th>Роль у системі</th>
                             <th>Дата реєстрації</th>
                             <th>Дії</th>

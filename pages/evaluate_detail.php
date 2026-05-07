@@ -29,42 +29,33 @@ if (!$expert) {
     die("Експерта не існує або профіль не заповнено.");
 }
 
-$stmt = $pdo->prepare("
-    SELECT SUM(best_score) as total_score, SUM(t_questions) as max_score 
-    FROM (
-        SELECT MAX(score) as best_score, MAX(total_questions) as t_questions 
-        FROM test_results 
-        WHERE user_id = :id 
-        GROUP BY test_id
-    ) as unique_tests
-");
-$stmt->execute([':id' => $expert_id]);
-$test_data = $stmt->fetch();
-
-$auto_test_score_10 = 0;
-if ($test_data['max_score'] > 0) {
-    $percent = $test_data['total_score'] / $test_data['max_score'];
-    $auto_test_score_10 = round($percent * 10, 1); 
-}
-
 $stmt_list = $pdo->prepare("
-    SELECT t.title, MAX(tr.score) as max_score, MAX(tr.total_questions) as total_questions 
+    SELECT t.id, t.title, t.weight, 
+           MAX(tr.score) as max_score, 
+           MAX(tr.total_questions) as total_questions 
     FROM test_results tr 
     JOIN tests t ON tr.test_id = t.id 
     WHERE tr.user_id = :id 
-    GROUP BY t.id, t.title 
+    GROUP BY t.id, t.title, t.weight 
     ORDER BY t.title ASC
 ");
 $stmt_list->execute([':id' => $expert_id]);
 $individual_tests = $stmt_list->fetchAll();
 
+$auto_test_score_10 = calculateWeightedTestScore($individual_tests);
+
 $message = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $edu_score = floatval($_POST['education_score']);
-    $exp_score = floatval($_POST['experience_score']);
+    $criteria_scores = $_POST['criteria_scores'] ?? [];
     
-    $weights = [0.5, 0.3, 0.2];
+    $stmt = $pdo->query("SELECT id, group_type, weight FROM evaluation_criteria");
+    $all_criteria = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    $edu_score = calculateWeightedGroupScore($criteria_scores, $all_criteria, 'education');
+    $exp_score = calculateWeightedGroupScore($criteria_scores, $all_criteria, 'experience');
+    
+    $weights = [WEIGHT_TESTS, WEIGHT_EXPERIENCE, WEIGHT_EDUCATION]; 
     $scores = [$auto_test_score_10, $exp_score, $edu_score]; 
 
     $final_competence = calculateCompetenceFuzzy($scores, $weights);
@@ -81,7 +72,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ':final' => $final_competence
     ]);
 
-    $message = "Оцінювання успішно завершено! Фінальний рівень компетентності: " . ($final_competence * 100) . "%";
+    $message = "Оцінювання успішно завершено! Фінальний рівень: " . round($final_competence * 100, 1) . "%";
 }
 ?>
 
@@ -89,7 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <title>Оцінювання експерта | Expert System</title>
+    <title>Оцінювання | Expert System</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
@@ -136,18 +127,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <h3>Панель Оцінювача</h3>
                 
                 <div class="score-display">
-                    <div style="font-size: 14px; font-weight: 600; text-transform: uppercase; color: var(--gray-dark);">Загальний бал за тести</div>
+                    <div style="font-size: 14px; font-weight: 600; text-transform: uppercase; color: var(--gray-dark);">Зважений бал за тести</div>
                     <div class="big-score"><?= $auto_test_score_10 ?> <span style="font-size: 20px; color: var(--primary-blue);">/ 10</span></div>
                     
                     <div style="margin-top: 20px; border-top: 1px solid var(--gray-light); padding-top: 16px; text-align: left;">
-                        <div style="font-size: 12px; font-weight: 600; color: var(--gray); text-transform: uppercase; margin-bottom: 8px;">Найкращі результати за унікальними тестами:</div>
+                        <div style="font-size: 12px; font-weight: 600; color: var(--gray); text-transform: uppercase; margin-bottom: 8px;">Деталізація найкращих результатів:</div>
                         
                         <?php if (empty($individual_tests)): ?>
                             <div style="font-size: 13px; color: var(--gray-dark); font-style: italic;">Експерт ще не пройшов жодного тесту.</div>
                         <?php else: ?>
                             <?php foreach ($individual_tests as $t): ?>
                                 <div class="test-list-item">
-                                    <span style="color: var(--dark);"><?= htmlspecialchars($t['title']) ?></span>
+                                    <span style="color: var(--dark);">
+                                        <?= htmlspecialchars($t['title']) ?> 
+                                        <span style="color: var(--gray); font-size: 12px;">(Вага: <?= $t['weight'] ?>)</span>
+                                    </span>
                                     <span style="color: var(--primary-blue); font-weight: 600;"><?= $t['max_score'] ?> / <?= $t['total_questions'] ?></span>
                                 </div>
                             <?php endforeach; ?>
@@ -155,7 +149,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     </div>
                 </div>
 
-                <form method="POST" action="math_algo.php">
+                <form method="POST" action="">
                     <input type="hidden" name="expert_id" value="<?= $expert_id ?>">
                     <input type="hidden" name="evaluator_id" value="<?= $_SESSION['user_id'] ?>">
 
@@ -184,7 +178,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
         </div>
     </main>
-
 </div>
 
 </body>
