@@ -50,15 +50,15 @@ $evaluation = $stmt->fetch();
             <h3 style="font-size: 20px; font-weight: 500; color: var(--gray-dark);">Експерт: <strong style="color: var(--dark);"><?= htmlspecialchars($full_name) ?></strong></h3>
             
             <?php if (!$evaluation): ?>
-                <div style="padding: 32px; background: var(--accent-yellow); color: var(--dark); border-radius: var(--radius-md); margin-top: 32px;">
+                <div class="bg-yellow" style="padding: 32px; border-radius: var(--radius-md); margin-top: 32px;">
                     <h3 style="margin-top: 0;">⏳ Оцінювання ще не завершено</h3>
                     <p style="margin-bottom: 0;">Ваші дані знаходяться на перевірці. Будь ласка, зачекайте, поки Оцінювач розрахує вашу компетентність.</p>
                 </div>
             <?php else: ?>
-                <p style="color: var(--gray-dark); margin-top: 24px;">За результатами багатокритеріального математичного аналізу, загальний рівень компетентності становить:</p>
+                <p style="color: var(--gray-dark); margin-top: 24px;">Загальний рівень компетентності становить:</p>
                 
-                <div class="score-circle">
-                    <?= ($evaluation['final_competence'] * 100) ?>%
+                <div class="score-circle" style="font-size: 42px;">
+                    <?= round($evaluation['final_competence'] * 100, 1) ?>%
                 </div>
                 
                 <h4 style="color: var(--gray-dark); font-size: 18px;">Деталізація оцінок (за 10-бальною шкалою):</h4>

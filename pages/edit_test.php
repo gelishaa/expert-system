@@ -34,9 +34,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($action === 'edit_test') {
         $title = trim($_POST['title']);
         $description = trim($_POST['description']);
+        $weight = (float)$_POST['weight']; 
+
         if (!empty($title)) {
-            $stmt = $pdo->prepare("UPDATE tests SET title = :title, description = :description WHERE id = :id");
-            $stmt->execute([':title' => $title, ':description' => $description, ':id' => $test_id]);
+            $stmt = $pdo->prepare("UPDATE tests SET title = :title, description = :description, weight = :weight WHERE id = :id");
+            $stmt->execute([
+                ':title' => $title, 
+                ':description' => $description, 
+                ':weight' => $weight,
+                ':id' => $test_id
+            ]);
             $message = "Основну інформацію збережено!";
         }
     } elseif ($action === 'add_question') {
@@ -108,6 +115,9 @@ $questions = $stmt->fetchAll();
                 
                 <label>Назва тесту</label>
                 <input type="text" name="title" value="<?= htmlspecialchars($test['title']) ?>" required>
+
+                <label>Вага (коефіцієнт) тесту</label>
+                <input type="number" name="weight" step="0.1" min="0.1" value="<?= htmlspecialchars($test['weight'] ?? 1) ?>" required placeholder="Наприклад: 1.0">
 
                 <label>Опис тесту</label>
                 <textarea name="description" rows="3"><?= htmlspecialchars($test['description']) ?></textarea>

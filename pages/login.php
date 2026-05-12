@@ -3,9 +3,10 @@ session_start();
 require_once '../config/db.php';
 
 $message = '';
+$email = ''; 
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $email = trim($_POST['email']);
+    $email = trim($_POST['email']); 
     $password = $_POST['password'];
 
     $stmt = $pdo->prepare("SELECT * FROM users WHERE email = :email");
@@ -25,48 +26,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 
 <!DOCTYPE html>
-<script>
-    if (localStorage.getItem('theme') === 'dark') {
-        document.documentElement.setAttribute('data-theme', 'dark');
-    }
-</script>
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
     <title>Вхід | Expert System</title>
     <link rel="stylesheet" href="../css/style.css">
-</head>
-<button id="theme-toggle" style="position: absolute; top: 24px; right: 24px; background: transparent; border: 1px solid var(--gray-light); color: var(--dark); padding: 8px 16px; border-radius: var(--radius-md); cursor: pointer; font-size: 13px; font-weight: 500; transition: 0.2s;">
-    🌙 Темна тема
-</button>
-
-<script>
-    const themeToggleBtn = document.getElementById('theme-toggle');
-    
-    function updateBtnText(theme) {
-        if (theme === 'dark') {
-            themeToggleBtn.innerText = '☀️ Світла тема';
-            themeToggleBtn.style.background = 'var(--bg-light)';
-        } else {
-            themeToggleBtn.innerText = '🌙 Темна тема';
-            themeToggleBtn.style.background = 'transparent';
+    <script>
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
         }
-    }
-
-    if (localStorage.getItem('theme') === 'dark') {
-        updateBtnText('dark');
-    }
-
-    themeToggleBtn.addEventListener('click', () => {
-        let currentTheme = document.documentElement.getAttribute('data-theme');
-        let newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-        
-        document.documentElement.setAttribute('data-theme', newTheme);
-        localStorage.setItem('theme', newTheme);
-        updateBtnText(newTheme);
-    });
-</script>
+    </script>
+</head>
 <body class="auth-wrapper">
+
+    <button id="theme-toggle" class="theme-toggle-btn" style="position: absolute; top: 24px; right: 24px; width: auto; color: #ffffff !important;">
+        🌙 Темна тема
+    </button>
 
     <div class="auth-card">
         <div style="text-align: center; margin-bottom: 32px;">
@@ -84,10 +59,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <form method="POST" action="">
             <label>Email</label>
-            <input type="email" name="email" required placeholder="name@example.com">
+            <input type="email" name="email" value="<?= htmlspecialchars($email) ?>" required placeholder="name@example.com">
 
             <label>Пароль</label>
-            <input type="password" name="password" required placeholder="••••••••">
+            <input type="password" name="password" required>
 
             <button type="submit" class="btn-primary" style="width: 100%; margin-top: 24px; padding: 14px; font-size: 16px;">Увійти в систему</button>
         </form>
@@ -96,6 +71,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             Немає акаунту? <a href="register.php" style="font-weight: 600;">Зареєструватися</a>
         </p>
     </div>
+
+    <script>
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        
+        function updateBtnText(theme) {
+            if (theme === 'dark') {
+                themeToggleBtn.innerText = '☀️ Світла тема';
+            } else {
+                themeToggleBtn.innerText = '🌙 Темна тема';
+            }
+        }
+
+        if (localStorage.getItem('theme') === 'dark') {
+            updateBtnText('dark');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            let currentTheme = document.documentElement.getAttribute('data-theme');
+            let newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateBtnText(newTheme);
+        });
+    </script>
 
 </body>
 </html>

@@ -82,7 +82,7 @@ $skills = $profile['skills'] ?? '';
             <?php endif; ?>
 
             <form method="POST" action="">
-                <label>ПІБ (Повне ім'я)</label>
+                <label>ПІБ Повністю</label>
                 <input type="text" name="full_name" value="<?= htmlspecialchars($full_name) ?>" required placeholder="Наприклад: Шевченко Тарас Григорович">
 
                 <label>Освіта (ВНЗ, спеціальність, рік випуску)</label>

@@ -77,7 +77,7 @@ $questions = $stmt->fetchAll();
                 <h1>Тест: <?= htmlspecialchars($test['title'] ?? 'Назва тесту') ?></h1>
                 <p style="color: var(--gray); margin-top: 5px;">Додайте запитання до цього тесту.</p>
             </div>
-            <a href="create_test.php" style="color: var(--dark); font-weight: 500;">← В кабінет Створити інший тест</a>
+            <a href="create_test.php" style="color: var(--dark); font-weight: 500;">← Створити інший тест</a>
         </div>
 
         <div class="card">

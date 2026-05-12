@@ -64,7 +64,7 @@ $roles_ukr = [
                     <thead>
                         <tr>
                             <th>ID</th>
-                            <th>ПІБ (Ім'я)</th>
+                            <th>ПІБ</th>
                             <th>Email</th>
                             <th>Роль у системі</th>
                             <th>Дата реєстрації</th>

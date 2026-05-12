@@ -45,7 +45,7 @@ $experts = $stmt->fetchAll();
                         <thead>
                             <tr>
                                 <th>ID</th>
-                                <th>ПІБ (з профілю)</th>
+                                <th>ПІБ</th>
                                 <th>Email</th>
                                 <th>Дія</th>
                             </tr>

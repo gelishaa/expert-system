@@ -17,7 +17,7 @@ if (isset($_GET['delete_id'])) {
 }
 
 $stmt = $pdo->query("
-    SELECT t.id, t.title, 
+    SELECT t.id, t.title, t.weight,
            (SELECT COUNT(*) FROM questions WHERE test_id = t.id) as q_count,
            (SELECT COUNT(*) FROM test_results WHERE test_id = t.id) as passes_count
     FROM tests t 
@@ -108,6 +108,7 @@ $total_passes = count($results);
                         <tr>
                             <th>ID</th>
                             <th>Назва тесту</th>
+                            <th>Вага</th>
                             <th>Кількість питань</th>
                             <th>Дії</th>
                         </tr>
@@ -117,6 +118,7 @@ $total_passes = count($results);
                             <tr>
                                 <td style="color: var(--gray-dark);">#<?= $t['id'] ?></td>
                                 <td style="font-weight: 500;"><?= htmlspecialchars($t['title']) ?></td>
+                                <td style="color: var(--primary-blue); font-weight: 600;"><?= htmlspecialchars($t['weight']) ?></td>
                                 <td><?= $t['q_count'] ?></td>
                                 <td>
                                     <?php if ($t['passes_count'] == 0): ?>

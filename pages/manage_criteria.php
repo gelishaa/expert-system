@@ -82,36 +82,39 @@ $criteria = $stmt->fetchAll();
 
         <div class="card">
             <h3 style="margin-top:0; margin-bottom:16px;">Існуючі критерії</h3>
-            <table style="width: 100%; border-collapse: collapse; text-align: left;">
-                <thead>
-                    <tr style="border-bottom: 2px solid var(--gray-light);">
-                        <th style="padding: 12px 8px;">Група</th>
-                        <th style="padding: 12px 8px;">Питання</th>
-                        <th style="padding: 12px 8px;">Вага</th>
-                        <th style="padding: 12px 8px;">Дія</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php if (count($criteria) > 0): ?>
-                        <?php foreach($criteria as $c): ?>
-                        <tr style="border-bottom: 1px solid var(--gray-light);">
-                            <td style="padding: 12px 8px; font-weight: 600;">
-                                <?= $c['group_type'] === 'experience' ? 'Досвід' : 'Освіта' ?>
-                            </td>
-                            <td style="padding: 12px 8px;"><?= htmlspecialchars($c['question_text']) ?></td>
-                            <td style="padding: 12px 8px;"><?= $c['weight'] ?></td>
-                            <td style="padding: 12px 8px;">
-                                <a href="?delete=<?= $c['id'] ?>" style="color: #ef4444; font-weight: 500;" onclick="return confirm('Ви точно хочете видалити цей критерій?')">Видалити</a>
-                            </td>
-                        </tr>
-                        <?php endforeach; ?>
-                    <?php else: ?>
+            <div style="overflow-x: auto;">
+                <table class="modern-table">
+                    <thead>
                         <tr>
-                            <td colspan="4" style="padding: 16px; text-align: center; color: var(--gray);">Критерії ще не створені. Додайте перше питання вище.</td>
+                            <th>Група</th>
+                            <th>Питання</th>
+                            <th>Вага</th>
+                            <th>Дії</th>
                         </tr>
-                    <?php endif; ?>
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        <?php if (count($criteria) > 0): ?>
+                            <?php foreach($criteria as $c): ?>
+                            <tr>
+                                <td style="font-weight: 600;">
+                                    <?= $c['group_type'] === 'experience' ? 'Досвід' : 'Освіта' ?>
+                                </td>
+                                <td><?= htmlspecialchars($c['question_text']) ?></td>
+                                <td style="color: var(--primary-blue); font-weight: 600;"><?= htmlspecialchars($c['weight']) ?></td>
+                                <td>
+                                    <a href="edit_criterion.php?id=<?= $c['id'] ?>" class="btn-edit">Редагувати</a>
+                                    <a href="?delete=<?= $c['id'] ?>" class="btn-danger" onclick="return confirm('Ви точно хочете видалити цей критерій?')">Видалити</a>
+                                </td>
+                            </tr>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <tr>
+                                <td colspan="4" style="padding: 16px; text-align: center; color: var(--gray);">Критерії ще не створені. Додайте перше питання вище.</td>
+                            </tr>
+                        <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
         </div>
 
     </main>

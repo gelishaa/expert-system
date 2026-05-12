@@ -3,22 +3,26 @@ require_once '../config/db.php';
 
 $message = '';
 $msg_class = '';
+$username_val = '';
+$email_val = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $username = trim($_POST['username']);
-    $email = trim($_POST['email']);
+    $username_val = trim($_POST['username']);
+    $email_val = trim($_POST['email']);
     $password = $_POST['password'];
     $role = $_POST['role'];
 
-    if (!empty($username) && !empty($email) && !empty($password) && !empty($role)) {
+    if (!empty($username_val) && !empty($email_val) && !empty($password) && !empty($role)) {
         $password_hash = password_hash($password, PASSWORD_DEFAULT);
         try {
             $sql = "INSERT INTO users (username, email, password_hash, role) VALUES (:username, :email, :pass, :role)";
             $stmt = $pdo->prepare($sql);
-            $stmt->execute([':username' => $username, ':email' => $email, ':pass' => $password_hash, ':role' => $role]);
+            $stmt->execute([':username' => $username_val, ':email' => $email_val, ':pass' => $password_hash, ':role' => $role]);
             
             $message = "Успішно! Тепер ви можете увійти.";
             $msg_class = 'success';
+            $username_val = '';
+            $email_val = '';
         } catch (PDOException $e) {
             if ($e->getCode() == 23000) {
                 $message = "Цей email вже зареєстрований.";
@@ -36,47 +40,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <!DOCTYPE html>
 <html lang="uk">
-    <script>
-    if (localStorage.getItem('theme') === 'dark') {
-        document.documentElement.setAttribute('data-theme', 'dark');
-    }
-</script>
 <head>
     <meta charset="UTF-8">
     <title>Реєстрація | Expert System</title>
     <link rel="stylesheet" href="../css/style.css">
-</head>
-<button id="theme-toggle" style="position: absolute; top: 24px; right: 24px; background: transparent; border: 1px solid var(--gray-light); color: var(--dark); padding: 8px 16px; border-radius: var(--radius-md); cursor: pointer; font-size: 13px; font-weight: 500; transition: 0.2s;">
-    🌙 Темна тема
-</button>
-
-<script>
-    const themeToggleBtn = document.getElementById('theme-toggle');
-    
-    function updateBtnText(theme) {
-        if (theme === 'dark') {
-            themeToggleBtn.innerText = '☀️ Світла тема';
-            themeToggleBtn.style.background = 'var(--bg-light)';
-        } else {
-            themeToggleBtn.innerText = '🌙 Темна тема';
-            themeToggleBtn.style.background = 'transparent';
+    <script>
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
         }
-    }
-
-    if (localStorage.getItem('theme') === 'dark') {
-        updateBtnText('dark');
-    }
-
-    themeToggleBtn.addEventListener('click', () => {
-        let currentTheme = document.documentElement.getAttribute('data-theme');
-        let newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-        
-        document.documentElement.setAttribute('data-theme', newTheme);
-        localStorage.setItem('theme', newTheme);
-        updateBtnText(newTheme);
-    });
-</script>
+    </script>
+</head>
 <body class="auth-wrapper">
+
+    <button id="theme-toggle" class="theme-toggle-btn" style="position: absolute; top: 24px; right: 24px; width: auto; color: #ffffff !important;">
+        🌙 Темна тема
+    </button>
 
     <div class="auth-card">
         <div style="text-align: center; margin-bottom: 24px;">
@@ -95,11 +73,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php endif; ?>
 
         <form method="POST" action="">
-            <label>ПІБ (Повне ім'я)</label>
-            <input type="text" name="username" required placeholder="Іванов Іван">
+            <label>ПІБ Повністю</label>
+            <input type="text" name="username" value="<?= htmlspecialchars($username_val) ?>" required placeholder="Іванов Іван Іванович">
 
             <label>Email</label>
-            <input type="email" name="email" required placeholder="name@example.com">
+            <input type="email" name="email" value="<?= htmlspecialchars($email_val) ?>" required placeholder="name@example.com">
 
             <label>Пароль</label>
             <input type="password" name="password" required placeholder="Створіть надійний пароль">
@@ -108,7 +86,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <select name="role">
                 <option value="expert">Я Експерт (проходжу тестування)</option>
                 <option value="evaluator">Я Оцінювач (перевіряю інших)</option>
-                <option value="admin">Я Адміністратор (керую системою)</option>
             </select>
 
             <button type="submit" class="btn-primary" style="width: 100%; margin-top: 24px; padding: 14px; font-size: 16px;">Зареєструватися</button>
@@ -119,5 +96,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </p>
     </div>
 
+    <script>
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        
+        function updateBtnText(theme) {
+            if (theme === 'dark') {
+                themeToggleBtn.innerText = '☀️ Світла тема';
+            } else {
+                themeToggleBtn.innerText = '🌙 Темна тема';
+            }
+        }
+
+        if (localStorage.getItem('theme') === 'dark') {
+            updateBtnText('dark');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            let currentTheme = document.documentElement.getAttribute('data-theme');
+            let newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateBtnText(newTheme);
+        });
+    </script>
 </body>
 </html>
