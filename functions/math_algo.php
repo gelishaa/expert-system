@@ -43,7 +43,6 @@ function calculateWeightedGroupScore($input_scores, $criteria_db, $group_name) {
 }
 
 /**
- * Функція розрахунку компетентності за методом нечіткої логіки 
  * @param array $scores Масив балів (від 0 до 10) [Тести, Досвід, Освіта]
  * @param array $weights Масив вагових коефіцієнтів [0.5, 0.3, 0.2]
  * @return float Фінальний коефіцієнт компетентності (від 0.00 до 1.00)
